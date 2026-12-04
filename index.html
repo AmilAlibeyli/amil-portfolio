@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="az">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,68 +16,94 @@
     <!-- CSS -->
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
     <!-- Header -->
     <header class="header">
-    <div class="container">
+        <div class="container">
 
-        <!-- Logo -->
-        <a href="#home" class="logo">
-            Amil<span>.</span>
-        </a>
+            <!-- Logo -->
+            <a href="#home" class="logo">
+                Amil<span>.</span>
+            </a>
 
-        <!-- Navigation -->
-        <nav class="navbar" id="navbar">
-            <ul class="nav-list">
-                <li><a href="#home" class="nav-link">Home</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#experience" class="nav-link">Experience</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
-        </nav>
+            <!-- Navigation -->
+            <nav class="navbar" id="navbar">
+                <ul class="nav-list">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#skills" class="nav-link">Skills</a></li>
+                    <li><a href="#projects" class="nav-link">Projects</a></li>
+                    <li><a href="#experience" class="nav-link">Experience</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
 
-        <!-- Header Actions -->
-        <div class="header-actions">
+            <!-- Header Actions -->
+            <div class="header-actions">
 
-            <!-- Language Switcher -->
-            <div class="language-switcher">
-                <button type="button" class="lang-btn active" data-lang="az">
-                    AZ
+                <!-- Language Switcher -->
+                <div class="language-switcher">
+                    <button type="button" class="lang-btn active" data-lang="az">
+                        AZ
+                    </button>
+
+                    <button type="button" class="lang-btn" data-lang="en">
+                        EN
+                    </button>
+                </div>
+
+                <!-- Theme Toggle -->
+                <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Change theme">
+                    <span>☀</span>
                 </button>
 
-                <button type="button" class="lang-btn" data-lang="en">
-                    EN
+                <!-- Mobile Menu -->
+                <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu"
+                    aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
                 </button>
+
             </div>
 
-            <!-- Theme Toggle -->
-            <button type="button" class="theme-toggle" id="theme-toggle"
-                aria-label="Change theme">
-                <span>☀</span>
-            </button>
-
-            <!-- Mobile Menu -->
-            <button type="button" class="menu-toggle" id="menu-toggle"
-                aria-label="Open navigation menu"
-                aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-
         </div>
-
-    </div>
-</header>
+    </header>
 
     <!-- Main Content -->
     <main>
 
         <!-- Hero Section -->
-        <section id="home"></section>
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <p class="hero-subtitle">Hello, I'm</p>
+
+                        <h1>Amil Əlibəyli</h1>
+
+                        <h2>Frontend Developer</h2>
+
+                        <p class="hero-description">
+                            I build modern, responsive and user-friendly websites.
+                        </p>
+
+                        <div class="hero-buttons">
+                            <a href="#projects" class="btn btn-primary">View Projects</a>
+                            <a href="#contact" class="btn btn-outline">Contact Me</a>
+                        </div>
+                    </div>
+
+                    <div class="hero-image">
+                        <div class="image-bg"></div>
+                        <img src="assets/images/profile.jpg" alt="Amil Əlibəyli">
+                    </div>
+                </div>
+
+            </div>
+        </section>
 
         <!-- About Section -->
         <section id="about"></section>
@@ -102,4 +128,5 @@
     <!-- JavaScript -->
     <script src="js/script.js"></script>
 </body>
+
 </html>
