@@ -202,3 +202,32 @@ body {
     }
 
 }
+
+
+
+
+
+
+
+@media (max-width: 768px) {
+  .navbar.active {
+    display: block;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background-color: var(--white-color);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .navbar.active .nav-list {
+    flex-direction: column;
+    gap: 0;
+    padding: 10px 5%;
+  }
+
+  .navbar.active .nav-link {
+    display: block;
+    padding: 12px 0;
+  }
+}
