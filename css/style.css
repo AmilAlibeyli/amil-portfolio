@@ -282,6 +282,81 @@ body {
     transform: translate(25px, -15px);
 }
 
+
+
+
+
+/* =========================
+   ABOUT SECTION
+========================= */
+
+.about {
+    padding: 100px 0;
+    background-color: var(--white-color);
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-subtitle {
+    color: var(--primary-color);
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.section-title {
+    color: var(--dark-color);
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.about-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 70px;
+}
+
+.about-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.about-image img {
+    width: 100%;
+    max-width: 380px;
+    height: 450px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(15, 23, 42, 0.12);
+}
+
+.about-text {
+    flex: 1;
+    max-width: 550px;
+}
+
+.about-text h3 {
+    color: var(--dark-color);
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    color: var(--secondary-color);
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+
+
 /* =========================
    6. Responsive Design
 ========================= */
@@ -382,4 +457,43 @@ body {
     height: 300px;
     transform: translate(15px, -10px);
 }
+
+
+/* ABOUT RESPONSIVE */
+
+.about {
+    padding: 70px 0;
+}
+
+.section-header {
+    margin-bottom: 40px;
+}
+
+.section-title {
+    font-size: 30px;
+}
+
+.about-content {
+    flex-direction: column;
+    gap: 35px;
+}
+
+.about-image img {
+    max-width: 300px;
+    height: 350px;
+}
+
+.about-text {
+    text-align: center;
+}
+
+.about-text h3 {
+    font-size: 22px;
+}
+
+.about-text p {
+    font-size: 15px;
+}
+
+
 }
