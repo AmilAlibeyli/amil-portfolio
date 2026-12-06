@@ -5,7 +5,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Amil Əlibəylinin şəxsi portfolio saytı. Frontend Developer.">
-
     <title>Amil Əlibəyli | Frontend Developer</title>
 
     <!-- Google Fonts -->
@@ -33,12 +32,12 @@
             <!-- Navigation -->
             <nav class="navbar" id="navbar">
                 <ul class="nav-list">
-                    <li><a href="#home" class="nav-link">Home</a></li>
-                    <li><a href="#about" class="nav-link">About</a></li>
-                    <li><a href="#skills" class="nav-link">Skills</a></li>
-                    <li><a href="#projects" class="nav-link">Projects</a></li>
-                    <li><a href="#experience" class="nav-link">Experience</a></li>
-                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                    <li><a href="#home" class="nav-link" data-i18n="navHome">Home</a></li>
+                    <li><a href="#about" class="nav-link" data-i18n="navAbout">About</a></li>
+                    <li><a href="#skills" class="nav-link" data-i18n="navSkills">Skills</a></li>
+                    <li><a href="#projects" class="nav-link" data-i18n="navProjects">Projects</a></li>
+                    <li><a href="#experience" class="nav-link" data-i18n="navExperience">Experience</a></li>
+                    <li><a href="#contact" class="nav-link" data-i18n="navContact">Contact</a></li>
                 </ul>
             </nav>
 
@@ -82,20 +81,23 @@
             <div class="container">
                 <div class="hero-content">
                     <div class="hero-text">
-                        <p class="hero-subtitle">Hello, I'm</p>
-
-                        <h1>Amil Əlibəyli</h1>
-
-                        <h2>Frontend Developer</h2>
-
-                        <p class="hero-description">
-                            I build modern, responsive and user-friendly websites.
+                        <p class="hero-subtitle" data-i18n="heroSubtitle">
+                            Salam, mən
                         </p>
 
-                        <div class="hero-buttons">
-                            <a href="#projects" class="btn btn-primary">View Projects</a>
-                            <a href="#contact" class="btn btn-outline">Contact Me</a>
-                        </div>
+                        <h2 data-i18n="heroRole">Frontend Developer</h2>
+
+                        <p class="hero-description" data-i18n="heroDescription">
+                            Müasir, responsive və istifadəçi dostu veb-saytlar hazırlayıram.
+                        </p>
+
+                        <a href="#projects" class="btn btn-primary" data-i18n="heroProjects">
+                            Layihələrim
+                        </a>
+
+                        <a href="#contact" class="btn btn-outline" data-i18n="heroContact">
+                            Mənimlə əlaqə
+                        </a>
                     </div>
 
                     <div class="hero-image">
@@ -109,60 +111,57 @@
 
 
         <!-- About Section -->
+
+        <!-- About Section -->
         <section class="about" id="about">
             <div class="container">
-
                 <div class="section-header">
-                    <p class="section-subtitle">Get To Know Me</p>
-                    <h2 class="section-title">About Me</h2>
+                    <p class="section-subtitle" data-i18n="aboutSubtitle">
+                        Get To Know Me
+                    </p>
+                    <h2 class="section-title" data-i18n="aboutTitle">
+                        About Me
+                    </h2>
                 </div>
 
-
                 <div class="about-content">
-
                     <div class="about-image">
                         <img src="assets/images/about.jpg" alt="Amil Əlibəyli">
                     </div>
 
                     <div class="about-text">
-                        <h3>I'm Amil, a Frontend Developer.</h3>
+                        <h3 data-i18n="aboutHeading">
+                            I'm Amil, a Frontend Developer.
+                        </h3>
 
-                        <p>
-                            I am passionate about creating modern,
-                            responsive and user-friendly websites.
-                            I enjoy learning new technologies and
-                            improving my development skills.
+                        <p data-i18n="aboutText1">
+                            I am passionate about creating modern, responsive and user-friendly websites. I enjoy
+                            learning new technologies and improving my development skills.
                         </p>
 
-                        <p>
-                            Currently, I am focusing on HTML, CSS
-                            and JavaScript, with the goal of becoming
-                            a professional Frontend Developer.
+                        <p data-i18n="aboutText2">
+                            Currently, I am focusing on HTML, CSS and JavaScript, with the goal of becoming a
+                            professional Frontend Developer.
                         </p>
 
                         <div class="about-details">
-
                             <div class="about-detail">
-                                <h4>Currently Learning</h4>
-                                <p>HTML, CSS, JavaScript</p>
+                                <h4 data-i18n="aboutDetail1Title">Currently Learning</h4>
+                                <p data-i18n="aboutDetail1Text">HTML, CSS, JavaScript</p>
                             </div>
 
                             <div class="about-detail">
-                                <h4>My Focus</h4>
-                                <p>Frontend Development</p>
+                                <h4 data-i18n="aboutDetail2Title">My Focus</h4>
+                                <p data-i18n="aboutDetail2Text">Frontend Development</p>
                             </div>
 
                             <div class="about-detail">
-                                <h4>Future Goal</h4>
-                                <p>React & Real-World Projects</p>
+                                <h4 data-i18n="aboutDetail3Title">Future Goal</h4>
+                                <p data-i18n="aboutDetail3Text">React & Real-World Projects</p>
                             </div>
-
                         </div>
                     </div>
-
                 </div>
-
-
             </div>
         </section>
 
@@ -171,320 +170,299 @@
         <!-- Skills Section -->
         <section class="skills" id="skills">
             <div class="container">
-
                 <div class="section-header">
-                    <p class="section-subtitle">What I Know</p>
-                    <h2 class="section-title">My Skills</h2>
+                    <p class="section-subtitle" data-i18n="skillsSubtitle">
+                        What I Know
+                    </p>
+                    <h2 class="section-title" data-i18n="skillsTitle">
+                        My Skills
+                    </h2>
                 </div>
 
                 <div class="skills-content">
-
-
                     <div class="skill-card">
                         <i class="devicon-html5-plain colored"></i>
                         <h3>HTML5</h3>
-                        <p>Semantic Structure & Web Accessibility</p>
-                        <span class="skill-category">Markup</span>
+                        <p data-i18n="skillHtml">Semantic Structure & Web Accessibility</p>
+                        <span class="skill-category" data-i18n="skillMarkup">Markup</span>
                     </div>
 
                     <div class="skill-card">
                         <i class="devicon-css3-plain colored"></i>
                         <h3>CSS3</h3>
-                        <p>Responsive Design & Flexbox</p>
-                        <span class="skill-category">Styling</span>
+                        <p data-i18n="skillCss">Responsive Design & Flexbox</p>
+                        <span class="skill-category" data-i18n="skillStyling">Styling</span>
                     </div>
 
                     <div class="skill-card">
                         <i class="devicon-javascript-plain colored"></i>
                         <h3>JavaScript</h3>
-                        <p>DOM Manipulation & Basic Logic</p>
-                        <span class="skill-category">Programming</span>
+                        <p data-i18n="skillJs">DOM Manipulation & Basic Logic</p>
+                        <span class="skill-category" data-i18n="skillProgramming">Programming</span>
                     </div>
 
                     <div class="skill-card">
                         <i class="devicon-git-plain colored"></i>
                         <h3>Git & GitHub</h3>
-                        <p>Version Control & Project Management</p>
-                        <span class="skill-category">Version Control</span>
+                        <p data-i18n="skillGit">Version Control & Project Management</p>
+                        <span class="skill-category" data-i18n="skillVersion">Version Control</span>
                     </div>
-
-
                 </div>
-
             </div>
         </section>
+
 
 
 
         <!-- Projects Section -->
         <section class="projects" id="projects">
             <div class="container">
-
                 <div class="section-header">
-                    <p class="section-subtitle">My Recent Work</p>
-                    <h2 class="section-title">My Projects</h2>
+                    <p class="section-subtitle" data-i18n="projectsSubtitle">My Recent Work</p>
+                    <h2 class="section-title" data-i18n="projectsTitle">My Projects</h2>
                 </div>
 
                 <div class="projects-content">
-
-                    <!-- Project 1 -->
                     <div class="project-card">
                         <div class="project-image">
                             <img src="assets/images/medical-hospital.jpg" alt="Medical Hospital Website">
                         </div>
                         <div class="project-info">
                             <h3>Medical Hospital</h3>
-                            <p>A modern website design for a medical center, presenting healthcare services and
-                                information.</p>
+                            <p data-i18n="projectMedical">A modern website design for a medical center, presenting
+                                healthcare services and information.</p>
                             <div class="project-tags">
-                                <span>HTML5</span>
-                                <span>CSS3</span>
+                                <span>HTML5</span><span>CSS3</span>
                             </div>
                             <a href="https://medical-hospital.netlify.app/" target="_blank" rel="noopener noreferrer"
-                                class="project-link">Live Demo →</a>
+                                class="project-link" data-i18n="liveDemo">Live Demo →</a>
                         </div>
                     </div>
 
-
-                    <!-- Project 2 -->
                     <div class="project-card">
                         <div class="project-image">
                             <img src="assets/images/coolbarber.jpg" alt="Cool Barber Website">
                         </div>
                         <div class="project-info">
                             <h3>Cool Barber</h3>
-                            <p>A stylish website for a barbershop, showcasing services and creating a professional
-                                online presence.</p>
+                            <p data-i18n="projectBarber">A stylish website for a barbershop, showcasing services and
+                                creating a professional online presence.</p>
                             <div class="project-tags">
-                                <span>HTML5</span>
-                                <span>CSS3</span>
+                                <span>HTML5</span><span>CSS3</span>
                             </div>
                             <a href="https://coolbarber.netlify.app/" target="_blank" rel="noopener noreferrer"
-                                class="project-link">Live Demo →</a>
+                                class="project-link" data-i18n="liveDemo">Live Demo →</a>
                         </div>
                     </div>
 
-
-
-                    <!-- Project 3 -->
                     <div class="project-card">
                         <div class="project-image">
                             <img src="assets/images/fitnesssport.jpg" alt="Fitness Sport Website">
                         </div>
                         <div class="project-info">
                             <h3>Fitness Sport</h3>
-                            <p>A fitness-focused website design for sports, training and a healthy lifestyle.</p>
+                            <p data-i18n="projectFitness">A fitness-focused website design for sports, training and a
+                                healthy lifestyle.</p>
                             <div class="project-tags">
-                                <span>HTML5</span>
-                                <span>CSS3</span>
+                                <span>HTML5</span><span>CSS3</span>
                             </div>
                             <a href="https://fitnesssport.netlify.app/" target="_blank" rel="noopener noreferrer"
-                                class="project-link">Live Demo →</a>
+                                class="project-link" data-i18n="liveDemo">Live Demo →</a>
                         </div>
                     </div>
-
-
                 </div>
-
             </div>
         </section>
+
 
 
 
         <!-- Experience Section -->
         <section class="experience" id="experience">
             <div class="container">
-
                 <div class="section-header">
-                    <p class="section-subtitle">My Journey</p>
-                    <h2 class="section-title">My Experience</h2>
+                    <p class="section-subtitle" data-i18n="experienceSubtitle">My Journey</p>
+                    <h2 class="section-title" data-i18n="experienceTitle">My Experience</h2>
                 </div>
 
                 <div class="experience-content">
-
                     <div class="experience-card">
                         <div class="experience-date">
-                            <span>Personal Development</span>
+                            <span data-i18n="experienceDate">Personal Development</span>
                         </div>
 
                         <div class="experience-info">
-                            <h3>Frontend Developer</h3>
-                            <h4>Independent Learning & Practice</h4>
-                            <p>
-                                Developing frontend skills through independent learning
-                                and practical website projects. Building responsive
-                                interfaces using HTML5 and CSS3.
+                            <h3 data-i18n="experienceRole">Frontend Developer</h3>
+                            <h4 data-i18n="experienceCompany">Independent Learning & Practice</h4>
+
+                            <p data-i18n="experienceDescription">
+                                Developing frontend skills through independent learning and practical website projects.
+                                Building responsive interfaces using HTML5 and CSS3.
                             </p>
 
                             <div class="experience-tags">
                                 <span>HTML5</span>
                                 <span>CSS3</span>
-                                <span>Responsive Design</span>
+                                <span data-i18n="experienceTag">Responsive Design</span>
                             </div>
                         </div>
                     </div>
-
                 </div>
             </div>
         </section>
+
 
 
 
         <!-- Contact Section -->
         <section class="contact" id="contact">
             <div class="container">
-
                 <div class="section-header">
-                    <p class="section-subtitle">Get In Touch</p>
-                    <h2 class="section-title">Contact Me</h2>
+                    <p class="section-subtitle" data-i18n="contactSubtitle">Get In Touch</p>
+                    <h2 class="section-title" data-i18n="contactTitle">Contact Me</h2>
                 </div>
 
                 <div class="contact-content">
-
                     <div class="contact-info">
-                        <h3>Let's Work Together</h3>
-                        <p>
-                            Have a project in mind or want to discuss an opportunity?
-                            Feel free to contact me.
+                        <h3 data-i18n="contactHeading">Let's Work Together</h3>
+                        <p data-i18n="contactDescription">
+                            Have a project in mind or want to discuss an opportunity? Feel free to contact me.
                         </p>
 
                         <div class="contact-item">
                             <span class="contact-icon">✉</span>
                             <div>
-                                <h4>Email</h4>
-                                <a href="mailto:amilalibeyli@gmail.com">
-                                    amilalibeyli@gmail.com
-                                </a>
+                                <h4 data-i18n="emailLabel">Email</h4>
+                                <a href="mailto:your-email@example.com">your-email@example.com</a>
                             </div>
                         </div>
-
 
                         <div class="contact-item">
-                            <span class="contact-icon">
-                                <i class="devicon-github-original"></i>
-                            </span>
+                            <span class="contact-icon"><i class="devicon-github-original"></i></span>
                             <div>
                                 <h4>GitHub</h4>
-                                <a href="https://github.com/AmilAlibeyli" target="_blank" rel="noopener noreferrer">
-                                    AmilAlibeyli
-                                </a>
+                                <a href="https://github.com/AmilAlibeyli" target="_blank"
+                                    rel="noopener noreferrer">GitHub Profile</a>
                             </div>
                         </div>
-
 
                         <div class="contact-item">
                             <span class="contact-icon">in</span>
                             <div>
                                 <h4>LinkedIn</h4>
-                                <a href="http://linkedin.com/in/amilalibeyli98/" target="_blank">
-                                    Amil Alibeyli
-                                </a>
+                                <a href="#" target="_blank">LinkedIn Profile</a>
                             </div>
                         </div>
                     </div>
 
                     <form class="contact-form" id="contact-form">
                         <div class="form-group">
-                            <label for="name">Your Name</label>
-                            <input type="text" id="name" placeholder="Enter your name" required>
+                            <label for="name" data-i18n="formName">Your Name</label>
+                            <input type="text" id="name" placeholder="Enter your name"
+                                data-i18n-placeholder="placeholderName" required>
                         </div>
 
                         <div class="form-group">
-                            <label for="email">Your Email</label>
-                            <input type="email" id="email" placeholder="Enter your email" required>
+                            <label for="email" data-i18n="formEmail">Your Email</label>
+                            <input type="email" id="email" placeholder="Enter your email"
+                                data-i18n-placeholder="placeholderEmail" required>
                         </div>
 
                         <div class="form-group">
-                            <label for="subject">Subject</label>
-                            <input type="text" id="subject" placeholder="Enter subject" required>
+                            <label for="subject" data-i18n="formSubject">Subject</label>
+                            <input type="text" id="subject" placeholder="Enter subject"
+                                data-i18n-placeholder="placeholderSubject" required>
                         </div>
 
                         <div class="form-group">
-                            <label for="message">Message</label>
-                            <textarea id="message" rows="5" placeholder="Write your message..." required></textarea>
+                            <label for="message" data-i18n="formMessage">Message</label>
+                            <textarea id="message" rows="5" placeholder="Write your message..."
+                                data-i18n-placeholder="placeholderMessage" required></textarea>
                         </div>
 
-                        <button type="submit" class="btn btn-primary">
-                            Send Message
-                        </button>
+                        <button type="submit" class="btn btn-primary" data-i18n="sendMessage">Send Message</button>
                     </form>
-
                 </div>
             </div>
         </section>
 
-
     </main>
 
     <!-- Footer -->
-    
-<!-- FOOTER SECTION -->
-<footer class="footer">
-    <div class="container">
 
-        <div class="footer-content">
+    <!-- FOOTER SECTION -->
+    <footer class="footer">
+        <div class="container">
 
-            <div class="footer-logo">
-                <a href="#home" class="logo">Amil<span>.</span></a>
-                <p>Building modern and responsive web experiences.</p>
-            </div>
+            <div class="footer-content">
 
-            <div class="footer-links">
-                <h3>Quick Links</h3>
-                <ul>
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#skills">Skills</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-social">
-                <h3>Follow Me</h3>
-
-                <div class="social-links">
-                    <a href="https://github.com/AmilAlibeyli"
-                       target="_blank" rel="noopener noreferrer">
-                        GitHub
-                    </a>
-
-                    <a href="#" target="_blank">
-                        LinkedIn
-                    </a>
+                <div class="footer-logo">
+                    <a href="#home" class="logo">Amil<span>.</span></a>
+                    <p data-i18n="footerDescription">
+                        Building modern and responsive web experiences.
+                    </p>
                 </div>
+
+                <div class="footer-links">
+                    <h3 data-i18n="footerQuickLinks">Quick Links</h3>
+                    <ul>
+                        <li><a href="#home" data-i18n="navHome">Home</a></li>
+                        <li><a href="#about" data-i18n="navAbout">About</a></li>
+                        <li><a href="#skills" data-i18n="navSkills">Skills</a></li>
+                        <li><a href="#projects" data-i18n="navProjects">Projects</a></li>
+                        <li><a href="#contact" data-i18n="navContact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-social">
+                    <h3 data-i18n="footerFollow">Follow Me</h3>
+
+                    <div class="social-links">
+                        <a href="https://github.com/AmilAlibeyli" target="_blank" rel="noopener noreferrer">
+                            GitHub
+                        </a>
+
+                        <a href="#" target="_blank">
+                            LinkedIn
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    © 2026 Amil Əlibəyli. All Rights Reserved.
+                </p>
             </div>
 
         </div>
-
-        <div class="footer-bottom">
-            <p>
-                © 2026 Amil Əlibəyli. All Rights Reserved.
-            </p>
-        </div>
-
-    </div>
-</footer>
+    </footer>
 
 
 
     <!-- SUCCESS MODAL -->
     <div class="success-modal" id="success-modal">
-        <div class="success-modal-content">
-            <div class="success-icon">✓</div>
+    <div class="success-modal-content">
+        <div class="success-icon">✓</div>
 
-            <h3>Message Sent Successfully!</h3>
+        <h3 data-i18n="modalTitle">
+            Message Sent Successfully!
+        </h3>
 
-            <p>
-                Thank you for contacting me.
-                I will get back to you as soon as possible.
-            </p>
+        <p data-i18n="modalDescription">
+            Thank you for contacting me. I will get back to you as soon as possible.
+        </p>
 
-            <button type="button" id="close-modal" class="btn btn-primary">
-                Close
-            </button>
-        </div>
+        <button
+            type="button"
+            id="close-modal"
+            class="btn btn-primary"
+            data-i18n="modalClose">
+            Close
+        </button>
     </div>
+</div>
 
 
     <!-- JavaScript -->
