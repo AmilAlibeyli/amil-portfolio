@@ -315,3 +315,32 @@ langButtons.forEach((button) => {
 
 // Sayt ilk açıldıqda Azərbaycan dili aktiv olsun
 changeLanguage("az");
+
+
+// =========================
+// DARK / LIGHT MODE
+// =========================
+
+const themeToggle = document.querySelector("#theme-toggle");
+const themeIcon = themeToggle.querySelector("span");
+
+// Tema dəyişdirmə funksiyası
+function setTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+
+    themeIcon.textContent = theme === "dark" ? "☀" : "☾";
+
+    localStorage.setItem("theme", theme);
+}
+
+// Yadda saxlanmış temanı əldə et
+const savedTheme = localStorage.getItem("theme") || "light";
+
+setTheme(savedTheme);
+
+// Düyməyə klik etdikdə temanı dəyiş
+themeToggle.addEventListener("click", () => {
+    const currentTheme = document.documentElement.getAttribute("data-theme");
+
+    setTheme(currentTheme === "dark" ? "light" : "dark");
+});

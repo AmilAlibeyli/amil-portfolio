@@ -14,14 +14,20 @@ html {
 
 body {
     font-family: 'Poppins', sans-serif;
-    background-color: #FFFFFF;
-    color: #0F172A;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* =========================
    2. Variables
 ========================= */
 
+/* =========================
+   THEME COLORS
+========================= */
+
+/* Light Mode */
 :root {
     --primary-color: #2563EB;
     --dark-color: #0B1220;
@@ -29,6 +35,30 @@ body {
     --text-color: #0F172A;
     --secondary-color: #64748B;
     --border-color: #E2E8F0;
+    --bg-color: #FFFFFF;
+    --card-bg: #FFFFFF;
+    --header-bg: #FFFFFF;
+    --section-bg: #F8FAFC;
+    --tag-bg: #F1F5F9;
+    --footer-bg: #0B1220;
+    --footer-text: #FFFFFF;
+}
+
+/* Dark Mode */
+[data-theme="dark"] {
+    --primary-color: #3B82F6;
+    --dark-color: #F8FAFC;
+    --white-color: #0B1220;
+    --text-color: #F1F5F9;
+    --secondary-color: #94A3B8;
+    --border-color: #334155;
+    --bg-color: #0F172A;
+    --card-bg: #1E293B;
+    --header-bg: #0F172A;
+    --section-bg: #111C31;
+    --tag-bg: #334155;
+    --footer-bg: #020617;
+    --footer-text: #F8FAFC;
 }
 
 /* =========================
@@ -50,8 +80,9 @@ body {
     z-index: 10;
     width: 100%;
     height: 80px;
-    background-color: var(--white-color);
+    background-color: var(--header-bg);
     border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .header .container {
@@ -112,8 +143,11 @@ body {
 .theme-toggle {
     border: none;
     background: transparent;
+    color: var(--text-color);
     cursor: pointer;
     font-family: inherit;
+    font-size: 20px;
+    transition: color 0.3s ease, transform 0.3s ease;
 }
 
 .lang-btn {
@@ -129,6 +163,11 @@ body {
 
 .theme-toggle {
     font-size: 20px;
+}
+
+.theme-toggle:hover {
+    color: var(--primary-color);
+    transform: rotate(20deg);
 }
 
 /* Mobile Menu Button */
@@ -368,7 +407,7 @@ body {
 
 .about-detail {
     padding: 18px;
-    background-color: #F8FAFC;
+    background-color: var(--card-bg);
     border: 1px solid var(--border-color);
     border-radius: 12px;
     transition: all 0.3s ease;
@@ -401,7 +440,7 @@ body {
 
 .skills {
     padding: 100px 0;
-    background-color: #F8FAFC;
+    background-color: var(--section-bg);
 }
 
 .skills-content {
@@ -575,7 +614,7 @@ body {
 
 .experience {
     padding: 100px 0;
-    background-color: #F8FAFC;
+    background-color: var(--section-bg);
 }
 
 .experience-content {
@@ -643,7 +682,7 @@ body {
 
 .experience-tags span {
     padding: 6px 12px;
-    background-color: #F1F5F9;
+    background-color: var(--tag-bg);
     color: var(--dark-color);
     border-radius: 20px;
     font-size: 12px;
@@ -732,7 +771,7 @@ body {
 
 .contact-form {
     padding: 35px;
-    background-color: #F8FAFC;
+    background-color: var(--card-bg);
     border: 1px solid var(--border-color);
     border-radius: 12px;
 }
@@ -834,7 +873,7 @@ body {
 }
 
 .success-modal-content h3 {
-    color: var(--dark-color);
+    color: var(--text-color);
     font-size: 22px;
     margin-bottom: 12px;
 }
@@ -859,7 +898,7 @@ body {
 
 .footer {
     padding: 70px 0 25px;
-    background-color: var(--dark-color);
+    background-color: var(--footer-bg);
 }
 
 .footer-content {
@@ -870,7 +909,7 @@ body {
 }
 
 .footer-logo .logo {
-    color: var(--white-color);
+    color: var(--footer-text);
     font-size: 28px;
     font-weight: 700;
     text-decoration: none;
@@ -890,7 +929,7 @@ body {
 
 .footer-links h3,
 .footer-social h3 {
-    color: var(--white-color);
+    color: var(--footer-text);
     font-size: 17px;
     font-weight: 600;
     margin-bottom: 20px;
@@ -992,7 +1031,7 @@ body {
         top: 70px;
         left: 0;
         width: 100%;
-        background-color: var(--white-color);
+        background-color: var(--header-bg);
         border-bottom: 1px solid var(--border-color);
     }
 
@@ -1186,37 +1225,37 @@ body {
 
 
 
-/* FOOTER RESPONSIVE - MOBILE */
+    /* FOOTER RESPONSIVE - MOBILE */
 
-.footer {
-    padding: 55px 0 20px;
-}
+    .footer {
+        padding: 55px 0 20px;
+    }
 
-.footer-content {
-    grid-template-columns: 1fr;
-    gap: 35px;
-    text-align: center;
-    padding-bottom: 35px;
-}
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        text-align: center;
+        padding-bottom: 35px;
+    }
 
-.footer-logo p {
-    margin: 15px auto 0;
-}
+    .footer-logo p {
+        margin: 15px auto 0;
+    }
 
-.footer-links ul {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px 20px;
-}
+    .footer-links ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 20px;
+    }
 
-.footer-links li {
-    margin-bottom: 0;
-}
+    .footer-links li {
+        margin-bottom: 0;
+    }
 
-.social-links {
-    align-items: center;
-}
+    .social-links {
+        align-items: center;
+    }
 
 
 
