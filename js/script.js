@@ -175,6 +175,7 @@ footerFollow: "Məni izləyin",
 modalTitle: "Mesaj uğurla göndərildi!",
 modalDescription: "Mənimlə əlaqə saxladığınız üçün təşəkkür edirəm. Ən qısa zamanda sizə cavab verəcəyəm.",
 modalClose: "Bağla",
+downloadCV: "CV-ni yüklə"
     },
 
     en: {
@@ -262,6 +263,7 @@ footerFollow: "Follow Me",
 modalTitle: "Message Sent Successfully!",
 modalDescription: "Thank you for contacting me. I will get back to you as soon as possible.",
 modalClose: "Close",
+downloadCV: "Download CV"
     }
 
 
@@ -343,4 +345,31 @@ themeToggle.addEventListener("click", () => {
     const currentTheme = document.documentElement.getAttribute("data-theme");
 
     setTheme(currentTheme === "dark" ? "light" : "dark");
+});
+
+// =========================
+// SCROLL ANIMATION
+// =========================
+
+const revealElements = document.querySelectorAll(
+    ".section-header, .about-content, .skills-content, .projects-content, .experience-content, .contact-content"
+);
+
+revealElements.forEach((element) => {
+    element.classList.add("reveal");
+});
+
+const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+            observer.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.15
+});
+
+revealElements.forEach((element) => {
+    revealObserver.observe(element);
 });
