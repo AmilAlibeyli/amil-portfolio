@@ -3,19 +3,19 @@ const navbar = document.querySelector("#navbar");
 
 // Menyunu açıb-bağlamaq
 menuToggle.addEventListener("click", () => {
-  const isOpen = navbar.classList.toggle("active");
+    const isOpen = navbar.classList.toggle("active");
 
-  menuToggle.setAttribute("aria-expanded", isOpen);
+    menuToggle.setAttribute("aria-expanded", isOpen);
 });
 
 // Menyu linkinə basdıqda menyunu bağlamaq
 const navLinks = document.querySelectorAll(".nav-link");
 
 navLinks.forEach((link) => {
-  link.addEventListener("click", () => {
-    navbar.classList.remove("active");
-    menuToggle.setAttribute("aria-expanded", "false");
-  });
+    link.addEventListener("click", () => {
+        navbar.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+    });
 });
 
 
@@ -51,21 +51,21 @@ contactForm.addEventListener("submit", function (event) {
         "template_bh5x29f",
         templateParams
     )
-    .then(function () {
-        contactForm.reset();
+        .then(function () {
+            contactForm.reset();
 
-document.querySelector("#success-modal")
-    .classList.add("active");
-        contactForm.reset();
-    })
-    .catch(function (error) {
-        console.error("EmailJS Error:", error);
-        alert("Message could not be sent. Please try again.");
-    })
-    .finally(function () {
-        submitButton.disabled = false;
-        submitButton.textContent = "Send Message";
-    });
+            document.querySelector("#success-modal")
+                .classList.add("active");
+            contactForm.reset();
+        })
+        .catch(function (error) {
+            console.error("EmailJS Error:", error);
+            alert("Message could not be sent. Please try again.");
+        })
+        .finally(function () {
+            submitButton.disabled = false;
+            submitButton.textContent = "Send Message";
+        });
 });
 
 
@@ -102,12 +102,12 @@ const translations = {
         heroContact: "Mənimlə əlaqə",
 
         // Navigation
-navHome: "Ana səhifə",
-navAbout: "Haqqımda",
-navSkills: "Bacarıqlar",
-navProjects: "Layihələr",
-navExperience: "Təcrübə",
-navContact: "Əlaqə",
+        navHome: "Ana səhifə",
+        navAbout: "Haqqımda",
+        navSkills: "Bacarıqlar",
+        navProjects: "Layihələr",
+        navExperience: "Təcrübə",
+        navContact: "Əlaqə",
 
         // About
         aboutSubtitle: "Məni daha yaxından tanı",
@@ -168,14 +168,15 @@ navContact: "Əlaqə",
         sendMessage: "Mesaj göndər",
 
         footerDescription: "Müasir və responsive veb təcrübələri yaradıram.",
-footerQuickLinks: "Sürətli keçidlər",
-footerFollow: "Məni izləyin",
+        footerQuickLinks: "Sürətli keçidlər",
+        footerFollow: "Məni izləyin",
 
-// Success Modal
-modalTitle: "Mesaj uğurla göndərildi!",
-modalDescription: "Mənimlə əlaqə saxladığınız üçün təşəkkür edirəm. Ən qısa zamanda sizə cavab verəcəyəm.",
-modalClose: "Bağla",
-downloadCV: "CV-ni yüklə"
+        // Success Modal
+        modalTitle: "Mesaj uğurla göndərildi!",
+        modalDescription: "Mənimlə əlaqə saxladığınız üçün təşəkkür edirəm. Ən qısa zamanda sizə cavab verəcəyəm.",
+        modalClose: "Bağla",
+        downloadCV: "CV-ni yüklə",
+        phoneLabel: "Telefon",
     },
 
     en: {
@@ -187,14 +188,14 @@ downloadCV: "CV-ni yüklə"
         heroContact: "Contact Me",
 
         // Navigation
-navHome: "Home",
-navAbout: "About",
-navSkills: "Skills",
-navProjects: "Projects",
-navExperience: "Experience",
-navContact: "Contact",
+        navHome: "Home",
+        navAbout: "About",
+        navSkills: "Skills",
+        navProjects: "Projects",
+        navExperience: "Experience",
+        navContact: "Contact",
 
-        
+
 
         // About
         aboutSubtitle: "Get To Know Me",
@@ -255,15 +256,16 @@ navContact: "Contact",
         sendMessage: "Send Message",
 
         // Footer
-footerDescription: "Building modern and responsive web experiences.",
-footerQuickLinks: "Quick Links",
-footerFollow: "Follow Me",
+        footerDescription: "Building modern and responsive web experiences.",
+        footerQuickLinks: "Quick Links",
+        footerFollow: "Follow Me",
 
-// Success Modal
-modalTitle: "Message Sent Successfully!",
-modalDescription: "Thank you for contacting me. I will get back to you as soon as possible.",
-modalClose: "Close",
-downloadCV: "Download CV"
+        // Success Modal
+        modalTitle: "Message Sent Successfully!",
+        modalDescription: "Thank you for contacting me. I will get back to you as soon as possible.",
+        modalClose: "Close",
+        downloadCV: "Download CV",
+        phoneLabel: "Phone",
     }
 
 
@@ -372,4 +374,27 @@ const revealObserver = new IntersectionObserver((entries, observer) => {
 
 revealElements.forEach((element) => {
     revealObserver.observe(element);
+});
+
+
+
+// Back To Top Button
+
+const backToTop = document.querySelector("#back-to-top");
+
+// Səhifə aşağı sürüşdürüldükdə düyməni göstər
+window.addEventListener("scroll", () => {
+    if (window.scrollY > 300) {
+        backToTop.classList.add("show");
+    } else {
+        backToTop.classList.remove("show");
+    }
+});
+
+// Düyməyə klik etdikdə yuxarı qayıt
+backToTop.addEventListener("click", () => {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 });

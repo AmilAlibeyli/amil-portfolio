@@ -252,6 +252,11 @@ body {
     gap: 15px;
 }
 
+.hero-buttons .btn {
+    min-width: 172px;
+    text-align: center;
+}
+
 .btn {
     display: inline-block;
     padding: 13px 28px;
@@ -483,6 +488,9 @@ body {
     border-radius: 12px;
     text-align: center;
     transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .skill-card:hover {
@@ -508,6 +516,7 @@ body {
     color: var(--secondary-color);
     font-size: 14px;
     line-height: 1.7;
+    flex-grow: 1;
 }
 
 
@@ -530,6 +539,8 @@ body {
     border-radius: 20px;
     font-size: 12px;
     font-weight: 600;
+     margin-top: 15px;
+    align-self: center;
 }
 
 
@@ -783,14 +794,15 @@ body {
 }
 
 .contact-item a {
-    color: var(--secondary-color);
+    color: var(--primary-color);
     font-size: 14px;
+    font-weight: 500;
     text-decoration: none;
     transition: color 0.3s ease;
 }
 
 .contact-item a:hover {
-    color: var(--primary-color);
+    color: var(--dark-color);
 }
 
 /* CONTACT FORM */
@@ -1014,6 +1026,48 @@ body {
     transform: translateY(0);
 }
 
+
+
+
+/* BACK TO TOP BUTTON */
+
+.back-to-top {
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary-color);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    font-size: 24px;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    z-index: 999;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.25);
+}
+
+
+
+
+
 /* Animasiya hərəkətinə həssas istifadəçilər üçün */
 @media (prefers-reduced-motion: reduce) {
     .reveal {
@@ -1022,13 +1076,6 @@ body {
         transition: none;
     }
 }
-
-
-
-
-
-
-
 
 
 
@@ -1121,10 +1168,18 @@ body {
         margin-right: auto;
     }
 
+
+
+
     .hero-buttons {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
         justify-content: center;
-        flex-wrap: wrap;
+        gap: 12px;
     }
+
+
 
     /* Hero Image */
 
@@ -1136,7 +1191,7 @@ body {
     .image-bg {
         width: 300px;
         height: 300px;
-        transform: translate(15px, -10px);
+        transform: translate(0, -10px);
     }
 
 
@@ -1263,6 +1318,7 @@ body {
 
     .contact-item>div {
         min-width: 0;
+        text-align: left;
     }
 
     .contact-item a {
