@@ -271,6 +271,22 @@ const translations = {
 
 };
 
+const seoTranslations = {
+    az: {
+        title: "Amil Əlibəyli | Frontend Developer",
+        description: "Amil Əlibəylinin şəxsi portfolio saytı. Müasir, responsive və istifadəçi dostu veb-saytlar hazırlayıram.",
+        ogTitle: "Amil Əlibəyli | Frontend Developer",
+        ogDescription: "Frontend Developer kimi hazırladığım layihələr və bacarıqlarımla tanış olun."
+    },
+
+    en: {
+        title: "Amil Alibeyli | Frontend Developer",
+        description: "Personal portfolio of Amil Alibeyli. I build modern, responsive and user-friendly websites.",
+        ogTitle: "Amil Alibeyli | Frontend Developer",
+        ogDescription: "Explore my projects and skills as a Frontend Developer."
+    }
+};
+
 
 // =========================
 // CHANGE LANGUAGE
@@ -308,6 +324,28 @@ function changeLanguage(lang) {
 
     // HTML dilini dəyişmək
     document.documentElement.lang = lang;
+    document.documentElement.lang = lang;
+
+    // SEO məlumatlarını dəyişmək
+    document.title = seoTranslations[lang].title;
+
+    document.querySelector('meta[name="description"]')
+        .setAttribute("content", seoTranslations[lang].description);
+
+    document.querySelector('meta[property="og:title"]')
+        .setAttribute("content", seoTranslations[lang].ogTitle);
+
+    document.querySelector('meta[property="og:description"]')
+        .setAttribute("content", seoTranslations[lang].ogDescription);
+
+    document.querySelector('meta[name="twitter:title"]')
+        .setAttribute("content", seoTranslations[lang].ogTitle);
+
+    document.querySelector('meta[name="twitter:description"]')
+        .setAttribute("content", seoTranslations[lang].ogDescription);
+
+    // Seçilmiş dili yadda saxla
+    localStorage.setItem("preferredLanguage", lang);
     localStorage.setItem("preferredLanguage", lang);
 }
 
