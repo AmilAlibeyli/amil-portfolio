@@ -38,7 +38,7 @@
     <script type="application/ld+json">
 </script>
 
-<script type="application/ld+json">
+    <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -53,7 +53,7 @@
 }
 </script>
 </head>
-<button id="back-to-top" class="back-to-top" aria-label="Back to top">
+<button id="back-to-top" class="back-to-top" aria-label="Back to top" data-i18n-aria-label="backToTop">
     ↑
 </button>
 
@@ -95,13 +95,14 @@
                 </div>
 
                 <!-- Theme Toggle -->
-                <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Change theme">
-                    <span>☀</span>
+                <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Change theme"
+                    data-i18n-aria-label="changeTheme">
+                    <span>☾</span>
                 </button>
 
                 <!-- Mobile Menu -->
                 <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu"
-                    aria-expanded="false">
+                    data-i18n-aria-label="openMenu" aria-expanded="false">
                     <span></span>
                     <span></span>
                     <span></span>
@@ -124,7 +125,7 @@
                             Salam, mən
                         </p>
 
-                        <h2 data-i18n="heroRole">Frontend Developer</h2>
+                        <h1 data-i18n="heroRole">Frontend Developer</h1>
 
                         <p class="hero-description" data-i18n="heroDescription">
                             Müasir, responsive və istifadəçi dostu veb-saytlar hazırlayıram.
@@ -205,8 +206,9 @@
                             </div>
                         </div>
                         <div class="about-cv">
-                            <a href="assets/cv/amil-cv.pdf" download data-i18n="downloadCV">
-                                Download CV
+                            <a href="assets/cv/amil-cv.pdf" download data-i18n="downloadCV"
+                                aria-label="Download CV in PDF format">
+                                Download CV (PDF)
                             </a>
                         </div>
                     </div>

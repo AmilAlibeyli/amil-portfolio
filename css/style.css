@@ -243,6 +243,7 @@ body {
     line-height: 1.8;
     max-width: 500px;
     margin-bottom: 30px;
+    min-height: 86px;
 }
 
 /* Hero Buttons */

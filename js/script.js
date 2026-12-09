@@ -175,8 +175,11 @@ const translations = {
         modalTitle: "Mesaj uğurla göndərildi!",
         modalDescription: "Mənimlə əlaqə saxladığınız üçün təşəkkür edirəm. Ən qısa zamanda sizə cavab verəcəyəm.",
         modalClose: "Bağla",
-        downloadCV: "CV-ni yüklə",
+        downloadCV: "CV-ni yüklə (PDF)",
         phoneLabel: "Telefon",
+        backToTop: "Yuxarı qayıt",
+        changeTheme: "Mövzunu dəyiş",
+        openMenu: "Naviqasiya menyusunu aç",
     },
 
     en: {
@@ -194,6 +197,9 @@ const translations = {
         navProjects: "Projects",
         navExperience: "Experience",
         navContact: "Contact",
+        backToTop: "Back to top",
+        changeTheme: "Change theme",
+        openMenu: "Open navigation menu",
 
 
 
@@ -264,7 +270,7 @@ const translations = {
         modalTitle: "Message Sent Successfully!",
         modalDescription: "Thank you for contacting me. I will get back to you as soon as possible.",
         modalClose: "Close",
-        downloadCV: "Download CV",
+        downloadCV: "Download CV (PDF)",
         phoneLabel: "Phone",
     }
 
@@ -294,6 +300,7 @@ const seoTranslations = {
 
 const langButtons = document.querySelectorAll(".lang-btn");
 
+
 function changeLanguage(lang) {
 
     // Səhifədəki mətnləri dəyişmək
@@ -314,6 +321,15 @@ function changeLanguage(lang) {
         }
     });
 
+    // ARIA label-ləri tərcümə etmək
+    document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
+        const key = element.getAttribute("data-i18n-aria-label");
+
+        if (translations[lang] && translations[lang][key] !== undefined) {
+            element.setAttribute("aria-label", translations[lang][key]);
+        }
+    });
+
     // Aktiv dil düyməsini dəyişmək
     langButtons.forEach((button) => {
         button.classList.toggle(
@@ -323,7 +339,6 @@ function changeLanguage(lang) {
     });
 
     // HTML dilini dəyişmək
-    document.documentElement.lang = lang;
     document.documentElement.lang = lang;
 
     // SEO məlumatlarını dəyişmək
@@ -346,8 +361,8 @@ function changeLanguage(lang) {
 
     // Seçilmiş dili yadda saxla
     localStorage.setItem("preferredLanguage", lang);
-    localStorage.setItem("preferredLanguage", lang);
 }
+
 
 // Dil düymələrinə klik hadisəsi
 langButtons.forEach((button) => {
