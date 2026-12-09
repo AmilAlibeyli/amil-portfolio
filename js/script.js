@@ -308,6 +308,7 @@ function changeLanguage(lang) {
 
     // HTML dilini dəyişmək
     document.documentElement.lang = lang;
+    localStorage.setItem("preferredLanguage", lang);
 }
 
 // Dil düymələrinə klik hadisəsi
@@ -318,7 +319,8 @@ langButtons.forEach((button) => {
 });
 
 // Sayt ilk açıldıqda Azərbaycan dili aktiv olsun
-changeLanguage("az");
+const savedLanguage = localStorage.getItem("preferredLanguage") || "az";
+changeLanguage(savedLanguage);
 
 
 // =========================
