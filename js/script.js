@@ -8,6 +8,40 @@ menuToggle.addEventListener("click", () => {
     menuToggle.setAttribute("aria-expanded", isOpen);
 });
 
+document.addEventListener("keydown", (event) => {
+    if (!navbar.classList.contains("active")) return;
+
+    const menuLinks = navbar.querySelectorAll("a[href]");
+    const first = menuLinks[0];
+    const last = menuLinks[menuLinks.length - 1];
+
+    if (event.key === "Escape") {
+        navbar.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.focus();
+        return;
+    }
+
+    if (event.key !== "Tab" || !first || !last) return;
+
+    if (event.shiftKey && document.activeElement === menuToggle) {
+        event.preventDefault();
+        last.focus();
+    } else if (!event.shiftKey && document.activeElement === menuToggle) {
+        event.preventDefault();
+        first.focus();
+    } else if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        menuToggle.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        menuToggle.focus();
+    } else if (!navbar.contains(document.activeElement)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+    }
+});
+
 // Menyu linkinə basdıqda menyunu bağlamaq
 const navLinks = document.querySelectorAll(".nav-link");
 
@@ -34,6 +68,7 @@ const contactForm = document.querySelector("#contact-form");
 
 contactForm.addEventListener("submit", function (event) {
     event.preventDefault();
+    previousFocus = document.activeElement;
 
     const submitButton = contactForm.querySelector("button[type='submit']");
     submitButton.disabled = true;
@@ -46,6 +81,7 @@ contactForm.addEventListener("submit", function (event) {
         message: document.querySelector("#message").value,
     };
 
+
     emailjs.send(
         "AmilAli1998",
         "template_bh5x29f",
@@ -53,10 +89,7 @@ contactForm.addEventListener("submit", function (event) {
     )
         .then(function () {
             contactForm.reset();
-
-            document.querySelector("#success-modal")
-                .classList.add("active");
-            contactForm.reset();
+            openSuccessModal();
         })
         .catch(function (error) {
             console.error("EmailJS Error:", error);
@@ -66,24 +99,85 @@ contactForm.addEventListener("submit", function (event) {
             submitButton.disabled = false;
             submitButton.textContent = "Send Message";
         });
+
 });
 
 
-// SUCCESS MODAL CLOSE
+
+// =========================
+// SUCCESS MODAL
+// =========================
 
 const successModal = document.querySelector("#success-modal");
 const closeModal = document.querySelector("#close-modal");
+const modalContent = successModal.querySelector(".success-modal-content");
 
-closeModal.addEventListener("click", () => {
+let previousFocus = null;
+
+// Modalı aç
+function openSuccessModal() {
+    successModal.classList.add("active");
+
+    requestAnimationFrame(() => {
+        closeModal.focus();
+    });
+}
+
+// Modalı bağla
+function closeSuccessModal() {
     successModal.classList.remove("active");
-});
 
-// Modal xaricinə kliklədikdə bağlamaq
+    if (previousFocus && !previousFocus.disabled) {
+        previousFocus.focus();
+    }
+}
+
+// Close düyməsi
+closeModal.addEventListener("click", closeSuccessModal);
+
+// Modal xaricinə klik
 successModal.addEventListener("click", (event) => {
     if (event.target === successModal) {
-        successModal.classList.remove("active");
+        closeSuccessModal();
     }
 });
+
+// Fokusun modal daxilində saxlanılması və Escape
+document.addEventListener("keydown", (event) => {
+    if (!successModal.classList.contains("active")) return;
+
+    if (event.key === "Escape") {
+        closeSuccessModal();
+        return;
+    }
+
+    if (event.key !== "Tab") return;
+
+    const elements = modalContent.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    );
+
+    const first = elements[0];
+    const last = elements[elements.length - 1];
+
+    if (!first) {
+        event.preventDefault();
+        return;
+    }
+
+    if (event.shiftKey &&
+        (document.activeElement === first ||
+            !modalContent.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+    } else if (!event.shiftKey &&
+        (document.activeElement === last ||
+            !modalContent.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
+    }
+});
+
 
 
 
@@ -180,6 +274,7 @@ const translations = {
         backToTop: "Yuxarı qayıt",
         changeTheme: "Mövzunu dəyiş",
         openMenu: "Naviqasiya menyusunu aç",
+        downloadCV: "CV-ni PDF formatında yüklə",
     },
 
     en: {
@@ -271,6 +366,7 @@ const translations = {
         modalDescription: "Thank you for contacting me. I will get back to you as soon as possible.",
         modalClose: "Close",
         downloadCV: "Download CV (PDF)",
+        downloadCV: "Download CV in PDF format",
         phoneLabel: "Phone",
     }
 

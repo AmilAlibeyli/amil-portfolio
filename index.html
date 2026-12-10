@@ -36,6 +36,13 @@
     <!-- CSS -->
     <link rel="stylesheet" href="css/style.css">
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Amil Əlibəyli",
+  "alternateName": "Amil Alibeyli",
+  "url": "https://boisterous-boba-3a50cd.netlify.app/"
+}
 </script>
 
     <script type="application/ld+json">
@@ -206,8 +213,8 @@
                             </div>
                         </div>
                         <div class="about-cv">
-                            <a href="assets/cv/amil-cv.pdf" download data-i18n="downloadCV"
-                                aria-label="Download CV in PDF format">
+                            <a href="assets/cv/amil-cv.pdf" aria-label="Download CV in PDF format"
+                                data-i18n-aria-label="downloadCV">
                                 Download CV (PDF)
                             </a>
                         </div>
@@ -514,10 +521,11 @@
 
     <!-- SUCCESS MODAL -->
     <div class="success-modal" id="success-modal">
-        <div class="success-modal-content">
+        <div class="success-modal-content" role="dialog" aria-modal="true" aria-labelledby="success-modal-title"
+            tabindex="-1">
             <div class="success-icon">✓</div>
 
-            <h3 data-i18n="modalTitle">
+            <h3 id="success-modal-title" data-i18n="modalTitle">
                 Message Sent Successfully!
             </h3>
 

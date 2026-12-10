@@ -1050,6 +1050,7 @@ body {
     cursor: pointer;
     opacity: 0;
     visibility: hidden;
+    pointer-events: none;
     transform: translateY(10px);
     transition: all 0.3s ease;
     z-index: 999;
@@ -1058,6 +1059,7 @@ body {
 .back-to-top.show {
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
     transform: translateY(0);
 }
 
@@ -1065,7 +1067,6 @@ body {
     transform: translateY(-4px);
     box-shadow: 0 5px 15px rgba(37, 99, 235, 0.25);
 }
-
 
 
 
